@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 20 - Operaciones Aritméticas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 { color: #333; }
+    h2 { color: #555; margin-top: 25px; }
+    .caja {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    a { color: #4CAF50; }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica 20 - Operaciones Aritméticas con Variables</h1>
+  <a href="index.html">← Volver al menú</a>
+
+  <h2>Variables</h2>
+  <div class="caja" id="variables"></div>
+
+  <h2>Suma</h2>
+  <div class="caja" id="suma"></div>
+
+  <h2>Resta</h2>
+  <div class="caja" id="resta"></div>
+
+  <h2>División</h2>
+  <div class="caja" id="division"></div>
+
+  <h2>Exponenciación</h2>
+  <div class="caja" id="expo"></div>
+
+  <script>
+    // Declaración de 2 variables con sus valores
+    var a = 12;
+    var b = 4;
+
+    // Mostrar variables
+    document.getElementById("variables").innerHTML =
+      "Variable a = " + a + "<br>" +
+      "Variable b = " + b;
+
+    // Suma: operador +
+    var suma = a + b;
+    document.getElementById("suma").innerHTML =
+      a + " + " + b + " = " + suma;
+
+    // Resta: operador -
+    var resta = a - b;
+    document.getElementById("resta").innerHTML =
+      a + " - " + b + " = " + resta;
+
+    // División: operador /
+    var division = a / b;
+    document.getElementById("division").innerHTML =
+      a + " / " + b + " = " + division;
+
+    // Exponenciación: operador **
+    var expo = a ** b;
+    document.getElementById("expo").innerHTML =
+      a + " ** " + b + " = " + expo;
+  </script>
+
+</body>
+</html>

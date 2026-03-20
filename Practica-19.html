@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 19 - Salidas de Texto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 { color: #333; }
+    h2 { color: #555; margin-top: 30px; }
+    .caja {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+    a { color: #4CAF50; }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica 19 - Salidas de Texto en JavaScript</h1>
+  <a href="index.html">← Volver al menú</a>
+
+  <!-- 1. innerHTML -->
+  <h2>1. innerHTML</h2>
+  <div class="caja" id="salida1"></div>
+
+  <!-- 2. innerText -->
+  <h2>2. innerText</h2>
+  <div class="caja" id="salida2"></div>
+
+  <!-- 3. document.write -->
+  <h2>3. document.write()</h2>
+
+  <!-- 4. window.alert -->
+  <h2>4. window.alert()</h2>
+
+  <!-- 5. console.log -->
+  <h2>5. console.log()</h2>
+  <div class="caja">
+    <p>Revisa la consola del navegador (F12) para ver la salida de console.log().</p>
+  </div>
+
+  <script>
+    // Datos personales
+    var nombre  = "Jesús Alberto Berrelleza Cota";
+    var edad    = 20;
+    var correo  = "jberrelleza75@gmail.com";
+
+    // 1. innerHTML - permite insertar HTML dentro de un elemento
+    document.getElementById("salida1").innerHTML =
+      "<b>Nombre:</b> " + nombre + "<br>" +
+      "<b>Edad:</b> " + edad + " años<br>" +
+      "<b>Correo:</b> " + correo;
+
+    // 2. innerText - inserta texto plano (sin HTML)
+    document.getElementById("salida2").innerText =
+      "Nombre: " + nombre + "\n" +
+      "Edad: " + edad + " años\n" +
+      "Correo: " + correo;
+
+    // 3. document.write - escribe directamente en el documento
+    document.write("<p><b>document.write():</b> Hola, mi nombre es " + nombre + " y tengo " + edad + " años.</p>");
+
+    // 4. window.alert - muestra un cuadro de alerta emergente
+    window.alert("Datos personales:\nNombre: " + nombre + "\nEdad: " + edad + "\nCorreo: " + correo);
+
+    // 5. console.log - muestra información en la consola del navegador
+    console.log("Nombre: " + nombre);
+    console.log("Edad: " + edad);
+    console.log("Correo: " + correo);
+  </script>
+
+</body>
+</html>

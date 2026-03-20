@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 22 - Fórmula General</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 { color: #333; }
+    p.formula {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 12px 18px;
+      display: inline-block;
+      border-radius: 4px;
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="number"] {
+      padding: 8px;
+      width: 200px;
+      font-size: 16px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      display: block;
+      margin-top: 20px;
+      padding: 10px 22px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #45a049; }
+    .resultado {
+      margin-top: 20px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 4px;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+    a { color: #4CAF50; }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica 22 - Fórmula General (Cuadrática)</h1>
+  <a href="index.html">← Volver al menú</a>
+
+  <br><br>
+  <p class="formula">x = ( -b ± √(b² - 4ac) ) / 2a</p>
+
+  <form onsubmit="return false;">
+
+    <label>Valor de a:</label>
+    <input type="number" id="coefA" value="1" step="any">
+
+    <label>Valor de b:</label>
+    <input type="number" id="coefB" value="-3" step="any">
+
+    <label>Valor de c:</label>
+    <input type="number" id="coefC" value="2" step="any">
+
+    <button onclick="calcular()">Calcular X1 y X2</button>
+
+  </form>
+
+  <div class="resultado" id="resultado">
+    Los valores de X1 y X2 aparecerán aquí...
+  </div>
+
+  <script>
+    function calcular() {
+      var a = parseFloat(document.getElementById("coefA").value);
+      var b = parseFloat(document.getElementById("coefB").value);
+      var c = parseFloat(document.getElementById("coefC").value);
+
+      if (a == 0) {
+        document.getElementById("resultado").innerHTML =
+          "El valor de 'a' no puede ser 0.";
+        return;
+      }
+
+      // Calcular el discriminante: b² - 4ac
+      var discriminante = (b ** 2) - (4 * a * c);
+
+      var x1, x2, mensaje;
+
+      if (discriminante > 0) {
+        // Dos raíces reales distintas
+        x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+        x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+        mensaje =
+          "Discriminante = " + discriminante + " (dos raíces reales)<br>" +
+          "X1 = <b>" + x1.toFixed(4) + "</b><br>" +
+          "X2 = <b>" + x2.toFixed(4) + "</b>";
+
+      } else if (discriminante == 0) {
+        // Raíz doble
+        x1 = -b / (2 * a);
+        mensaje =
+          "Discriminante = 0 (raíz doble)<br>" +
+          "X1 = X2 = <b>" + x1.toFixed(4) + "</b>";
+
+      } else {
+        // Raíces complejas
+        var parteReal = (-b / (2 * a)).toFixed(4);
+        var parteImg  = (Math.sqrt(-discriminante) / (2 * a)).toFixed(4);
+        mensaje =
+          "Discriminante = " + discriminante + " (raíces complejas)<br>" +
+          "X1 = <b>" + parteReal + " + " + parteImg + "i</b><br>" +
+          "X2 = <b>" + parteReal + " - " + parteImg + "i</b>";
+      }
+
+      // Mostrar resultado con innerHTML
+      document.getElementById("resultado").innerHTML = mensaje;
+
+      // Imprimir en un mensaje los valores de X1 y X2
+      window.alert(mensaje.replace(/<br>/g, "\n").replace(/<\/?b>/g, ""));
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 23 - IMC Mujer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background-color: #f9f9f9;
+    }
+    h1 { color: #333; }
+    p.formula {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 12px 18px;
+      display: inline-block;
+      border-radius: 4px;
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input[type="number"] {
+      padding: 8px;
+      width: 200px;
+      font-size: 16px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      display: block;
+      margin-top: 20px;
+      padding: 10px 22px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background-color: #45a049; }
+    .resultado {
+      margin-top: 20px;
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 4px;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    table {
+      margin-top: 25px;
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 550px;
+      font-size: 15px;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    td {
+      border: 1px solid #ccc;
+      padding: 7px 12px;
+    }
+    a { color: #4CAF50; }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica 23 - Índice de Masa Corporal (Mujer)</h1>
+  <a href="index.html">← Volver al menú</a>
+
+  <br><br>
+  <p class="formula">IMC = Peso (kg) / Estatura² (m)</p>
+
+  <form onsubmit="return false;">
+
+    <label>Peso (kg):</label>
+    <input type="number" id="peso" placeholder="Ej. 65" step="0.1">
+
+    <label>Estatura (m):</label>
+    <input type="number" id="estatura" placeholder="Ej. 1.65" step="0.01">
+
+    <button onclick="calcularIMC()">Calcular IMC</button>
+
+  </form>
+
+  <div class="resultado" id="resultado">
+    El resultado aparecerá aquí...
+  </div>
+
+  <h2 style="margin-top:30px; color:#333;">Tabla de clasificación IMC (Mujer)</h2>
+  <table>
+    <tr>
+      <th>Clasificación</th>
+      <th>IMC (kg/m²)</th>
+    </tr>
+    <tr><td>Bajo peso</td><td>Menos de 18.5</td></tr>
+    <tr><td>Peso normal</td><td>18.5 – 24.9</td></tr>
+    <tr><td>Sobrepeso</td><td>25.0 – 29.9</td></tr>
+    <tr><td>Obesidad Grado I</td><td>30.0 – 34.9</td></tr>
+    <tr><td>Obesidad Grado II</td><td>35.0 – 39.9</td></tr>
+    <tr><td>Obesidad Grado III</td><td>40.0 o más</td></tr>
+  </table>
+
+  <script>
+    function calcularIMC() {
+      var peso     = parseFloat(document.getElementById("peso").value);
+      var estatura = parseFloat(document.getElementById("estatura").value);
+
+      if (isNaN(peso) || isNaN(estatura) || peso <= 0 || estatura <= 0) {
+        document.getElementById("resultado").innerHTML =
+          "Por favor ingresa valores válidos de peso y estatura.";
+        return;
+      }
+
+      // Calcular IMC: operador / y **
+      var imc = peso / (estatura ** 2);
+
+      // Clasificar con if / else if / else
+      var grado, mensaje;
+
+      if (imc < 18.5) {
+        grado   = "Bajo peso";
+        mensaje = "Tu peso está por debajo del rango saludable. Se recomienda consultar a un médico.";
+      } else if (imc < 25) {
+        grado   = "Peso normal";
+        mensaje = "¡Tu peso está dentro del rango saludable! Sigue con tus buenos hábitos.";
+      } else if (imc < 30) {
+        grado   = "Sobrepeso";
+        mensaje = "Tu peso está un poco por encima del rango normal. Mejora tu alimentación y ejercicio.";
+      } else if (imc < 35) {
+        grado   = "Obesidad Grado I";
+        mensaje = "Se recomienda buscar orientación médica para un plan de alimentación y ejercicio.";
+      } else if (imc < 40) {
+        grado   = "Obesidad Grado II";
+        mensaje = "Se recomienda atención médica especializada.";
+      } else {
+        grado   = "Obesidad Grado III";
+        mensaje = "Es importante buscar atención médica urgente.";
+      }
+
+      // Mostrar resultado con innerHTML
+      document.getElementById("resultado").innerHTML =
+        "Peso: <b>" + peso + " kg</b><br>" +
+        "Estatura: <b>" + estatura + " m</b><br>" +
+        "IMC: <b>" + imc.toFixed(2) + " kg/m²</b><br>" +
+        "Clasificación: <b>" + grado + "</b><br>" +
+        mensaje;
+    }
+  </script>
+
+</body>
+</html>
